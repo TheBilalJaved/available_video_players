@@ -2,6 +2,11 @@ package com.example.available_video_players
 
 import android.content.pm.PackageManager
 import android.os.Bundle
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.drawable.BitmapDrawable
+import android.graphics.drawable.Drawable
+import android.util.Base64
 import androidx.annotation.NonNull
 import io.flutter.embedding.engine.plugins.FlutterPlugin
 import io.flutter.plugin.common.MethodCall
@@ -11,6 +16,7 @@ import io.flutter.plugin.common.MethodChannel.Result
 import android.content.pm.ResolveInfo
 import android.content.Context
 import android.content.pm.ApplicationInfo
+import java.io.ByteArrayOutputStream
 
 /** AvailableVideoPlayersPlugin */
 class AvailableVideoPlayersPlugin: FlutterPlugin, MethodCallHandler {
@@ -45,7 +51,7 @@ class AvailableVideoPlayersPlugin: FlutterPlugin, MethodCallHandler {
 
         // Query all apps that can handle this intent
         val playerList: List<ResolveInfo> = packageManager.queryIntentActivities(intent, 0)
-        val appInfos: MutableList<Map<String, String>> = mutableListOf()
+        val appInfos: MutableList<Map<String, Any>> = mutableListOf()
 
 
         for (resolveInfo in playerList) {
@@ -55,9 +61,11 @@ class AvailableVideoPlayersPlugin: FlutterPlugin, MethodCallHandler {
                 val appName: String = packageManager.getApplicationLabel(applicationInfo).toString()
                 val packageName: String = applicationInfo.packageName
 
-                val appInfo: Map<String, String> = mapOf(
+                val icon = drawableToBase64(applicationInfo.loadIcon(packageManager))
+                val appInfo = mapOf<String, Any>(
                     "appName" to appName,
-                    "packageName" to packageName
+                    "packageName" to packageName,
+                    "icon" to icon
                 )
                 appInfos.add(appInfo)
             } catch (e: PackageManager.NameNotFoundException) {
@@ -71,5 +79,27 @@ class AvailableVideoPlayersPlugin: FlutterPlugin, MethodCallHandler {
     // onDetachedFromEngine is called when the plugin is removed from the engine
     override fun onDetachedFromEngine(@NonNull binding: FlutterPlugin.FlutterPluginBinding) {
         channel.setMethodCallHandler(null)
+    }
+
+    private fun drawableToBase64(drawable: Drawable): String {
+        return try {
+            val bitmap = when (drawable) {
+                is BitmapDrawable -> drawable.bitmap
+                else -> {
+                    val b = Bitmap.createBitmap(
+                        100, 100, Bitmap.Config.ARGB_8888
+                    )
+                    val canvas = Canvas(b)
+                    drawable.setBounds(0, 0, canvas.width, canvas.height)
+                    drawable.draw(canvas)
+                    b
+                }
+            }
+            val outputStream = ByteArrayOutputStream()
+            bitmap.compress(Bitmap.CompressFormat.PNG, 100, outputStream)
+            Base64.encodeToString(outputStream.toByteArray(), Base64.DEFAULT)
+        } catch (e: Exception) {
+            ""
+        }
     }
 }
