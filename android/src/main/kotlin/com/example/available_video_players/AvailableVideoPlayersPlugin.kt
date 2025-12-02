@@ -97,7 +97,7 @@ class AvailableVideoPlayersPlugin: FlutterPlugin, MethodCallHandler {
             }
             val outputStream = ByteArrayOutputStream()
             bitmap.compress(Bitmap.CompressFormat.PNG, 100, outputStream)
-            Base64.encodeToString(outputStream.toByteArray(), Base64.DEFAULT)
+            Base64.encodeToString(outputStream.toByteArray(), Base64.NO_WRAP)
         } catch (e: Exception) {
             ""
         }

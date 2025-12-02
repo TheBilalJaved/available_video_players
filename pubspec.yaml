@@ -4,7 +4,7 @@ version: 3.0.0
 homepage: https://github.com/TheBilalJaved/available_video_players/
 
 environment:
-  sdk: ^3.9.0
+  sdk: ^3.10.1
   flutter: ">=1.17.0"
 
 dependencies:
