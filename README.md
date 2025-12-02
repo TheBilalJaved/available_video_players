@@ -7,6 +7,7 @@ A Flutter plugin to retrieve all installed video player apps on Android, designe
 
 - Retrieve a list of installed video player apps on Android
 - Get app names and package names of installed video players
+- Get app icons as Base64-encoded strings
 - Simple API to access installed video player data
 
 ## Installation
@@ -40,6 +41,8 @@ flutter pub get
 
    ```dart
    import 'package:available_video_players/available_video_players.dart';
+   import 'dart:convert';
+   import 'dart:typed_data';
    ```
 
 2. **Get Installed Video Players**  
@@ -50,14 +53,48 @@ flutter pub get
    videoPlayers.forEach((app) {
      print('App Name: ${app.appName}');
      print('Package Name: ${app.packageName}');
+     print('Has Icon: ${app.icon != null}');
    });
+   ```
+
+3. **Display App Icons**  
+   The app icons are provided as Base64-encoded strings. You can decode and display them using Flutter's `Image.memory` widget:
+
+   ```dart
+   Widget buildVideoPlayerList() {
+     return FutureBuilder<List<VideoPlayerApp>>(
+       future: AvailableVideoPlayers.getInstalledVideoPlayers(),
+       builder: (context, snapshot) {
+         if (snapshot.hasData) {
+           return ListView.builder(
+             itemCount: snapshot.data!.length,
+             itemBuilder: (context, index) {
+               final app = snapshot.data![index];
+               return ListTile(
+                 leading: app.icon != null
+                     ? Image.memory(
+                         base64Decode(app.icon!),
+                         width: 40,
+                         height: 40,
+                       )
+                     : Icon(Icons.video_library),
+                 title: Text(app.appName),
+                 subtitle: Text(app.packageName),
+               );
+             },
+           );
+         }
+         return CircularProgressIndicator();
+       },
+     );
+   }
    ```
 
 ## Notes
 
 - This plugin works on Android only.
 - The list of installed video players is retrieved based on the apps' package names.
-- This plugin does not provide icons for the apps, only their names and package names.
+- App icons are provided as Base64-encoded PNG images.
 
 ## License
 

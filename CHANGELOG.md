@@ -1,3 +1,12 @@
+## 3.0.0
+
+- Added app icon support - icons are now returned as Base64-encoded PNG strings
+- Updated `VideoPlayerApp` model to include optional `icon` field
+- Updated documentation with examples showing how to display app icons
+
 ## 2.0.0
 
-- TODO: Describe initial release.
+- Initial release with basic functionality
+- Retrieve installed video player apps on Android
+- Get app names and package names
+

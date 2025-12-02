@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:available_video_players/available_video_players.dart';
 import 'package:flutter/material.dart';
 
@@ -61,6 +63,26 @@ class _VideoPlayersScreenState extends State<VideoPlayersScreen> {
               final videoPlayer = videoPlayers[index];
 
               return ListTile(
+                leading: videoPlayer.icon != null
+                    ? ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: Image.memory(
+                          base64Decode(videoPlayer.icon!),
+                          width: 48,
+                          height: 48,
+                          fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) {
+                            return const Icon(
+                              Icons.video_library,
+                              size: 48,
+                            );
+                          },
+                        ),
+                      )
+                    : const Icon(
+                        Icons.video_library,
+                        size: 48,
+                      ),
                 title: Text(videoPlayer.appName),
                 subtitle: Text(videoPlayer.packageName),
               );
