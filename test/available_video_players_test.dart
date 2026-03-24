@@ -8,7 +8,10 @@ class MockAvailableVideoPlayersPlatform
     with MockPlatformInterfaceMixin
     implements AvailableVideoPlayersPlatform {
   @override
-  Future<String?> getPlatformVersion() => Future.value('42');
+  Future<List<Map<String, dynamic>>> getInstalledVideoPlayers() =>
+      Future.value([
+        {'appName': 'VLC', 'packageName': 'org.videolan.vlc', 'icon': null},
+      ]);
 }
 
 void main() {
@@ -19,12 +22,14 @@ void main() {
     expect(initialPlatform, isInstanceOf<MethodChannelAvailableVideoPlayers>());
   });
 
-  test('getPlatformVersion', () async {
-    AvailableVideoPlayers availableVideoPlayersPlugin = AvailableVideoPlayers();
+  test('getInstalledVideoPlayers', () async {
     MockAvailableVideoPlayersPlatform fakePlatform =
         MockAvailableVideoPlayersPlatform();
     AvailableVideoPlayersPlatform.instance = fakePlatform;
 
-    expect(await availableVideoPlayersPlugin.getPlatformVersion(), '42');
+    final players = await AvailableVideoPlayers.getInstalledVideoPlayers();
+    expect(players, hasLength(1));
+    expect(players.first.appName, 'VLC');
+    expect(players.first.packageName, 'org.videolan.vlc');
   });
 }

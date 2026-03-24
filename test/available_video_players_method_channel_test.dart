@@ -14,7 +14,12 @@ void main() {
         .setMockMethodCallHandler(
       channel,
       (MethodCall methodCall) async {
-        return '42';
+        if (methodCall.method == 'getInstalledVideoPlayers') {
+          return [
+            {'appName': 'VLC', 'packageName': 'org.videolan.vlc', 'icon': null},
+          ];
+        }
+        return null;
       },
     );
   });
@@ -24,7 +29,10 @@ void main() {
         .setMockMethodCallHandler(channel, null);
   });
 
-  test('getPlatformVersion', () async {
-    expect(await platform.getPlatformVersion(), '42');
+  test('getInstalledVideoPlayers', () async {
+    final result = await platform.getInstalledVideoPlayers();
+    expect(result, hasLength(1));
+    expect(result.first['appName'], 'VLC');
+    expect(result.first['packageName'], 'org.videolan.vlc');
   });
 }

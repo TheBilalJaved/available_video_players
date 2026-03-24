@@ -10,9 +10,15 @@ class MethodChannelAvailableVideoPlayers extends AvailableVideoPlayersPlatform {
   final methodChannel = const MethodChannel('available_video_players');
 
   @override
-  Future<String?> getPlatformVersion() async {
-    final version =
-        await methodChannel.invokeMethod<String>('getPlatformVersion');
-    return version;
+  Future<List<Map<String, dynamic>>> getInstalledVideoPlayers() async {
+    final List<dynamic> result =
+        await methodChannel.invokeMethod('getInstalledVideoPlayers');
+    return result.cast<Map<dynamic, dynamic>>().map((app) {
+      return <String, dynamic>{
+        'appName': app['appName'],
+        'packageName': app['packageName'],
+        'icon': app['icon'],
+      };
+    }).toList();
   }
 }

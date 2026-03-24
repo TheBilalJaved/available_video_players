@@ -90,9 +90,17 @@ flutter pub get
    }
    ```
 
+## Platform Support
+
+| Platform | Support |
+| -------- | ------- |
+| Android  | Yes     |
+| iOS      | No      |
+
+This plugin follows the [federated plugin](https://docs.flutter.dev/packages-and-plugins/developing-packages#federated-plugins) architecture. Custom platform implementations can be registered via `AvailableVideoPlayersPlatform.instance`.
+
 ## Notes
 
-- This plugin works on Android only.
 - The list of installed video players is retrieved based on the apps' package names.
 - App icons are provided as Base64-encoded PNG images.
 

@@ -24,7 +24,8 @@ abstract class AvailableVideoPlayersPlatform extends PlatformInterface {
     _instance = instance;
   }
 
-  Future<String?> getPlatformVersion() {
-    throw UnimplementedError('platformVersion() has not been implemented.');
+  Future<List<Map<String, dynamic>>> getInstalledVideoPlayers() {
+    throw UnimplementedError(
+        'getInstalledVideoPlayers() has not been implemented.');
   }
 }

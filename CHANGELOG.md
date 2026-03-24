@@ -1,3 +1,10 @@
+## 3.1.0
+
+- Wired main class through the platform interface following the federated plugin pattern
+- Removed dead `getPlatformVersion()` method from all layers
+- `AvailableVideoPlayers` now delegates to `AvailableVideoPlayersPlatform.instance`
+- Custom platform implementations can be registered via the platform interface
+
 ## 3.0.0
 
 - Added app icon support - icons are now returned as Base64-encoded PNG strings
